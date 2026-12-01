@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AthleteConnect</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+body{
+background:#f4f7fc;
+color:#222;
+}
+
+header{
+background:linear-gradient(135deg,#0a2342,#1f4c87);
+color:white;
+padding:30px;
+text-align:center;
+}
+
+header h1{
+font-size:2.5rem;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:10px;
+padding:15px;
+background:white;
+box-shadow:0 2px 8px rgba(0,0,0,.1);
+flex-wrap:wrap;
+}
+
+nav button{
+background:#1f4c87;
+color:white;
+border:none;
+padding:10px 18px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.page{
+display:none;
+}
+
+.active{
+display:block;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:20px;
+margin-bottom:20px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+input,select,textarea{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+.btn{
+background:#0a2342;
+color:white;
+padding:12px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+width:100%;
+}
+
+.video{
+height:280px;
+background:linear-gradient(135deg,#1f4c87,#4f89ce);
+border-radius:12px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+color:white;
+font-weight:bold;
+margin-bottom:15px;
+}
+
+.profile-badge{
+display:inline-block;
+padding:6px 12px;
+background:#1f4c87;
+color:white;
+border-radius:20px;
+margin-top:10px;
+}
+
+.chat{
+height:250px;
+overflow-y:auto;
+border:1px solid #ddd;
+padding:10px;
+border-radius:10px;
+margin-bottom:10px;
+}
+
+.message{
+background:#eef3ff;
+padding:10px;
+border-radius:10px;
+margin-bottom:8px;
+}
+
+.hero{
+text-align:center;
+padding:50px 20px;
+}
+
+.hero h2{
+font-size:2rem;
+margin-bottom:15px;
+}
+
+.hero p{
+margin-bottom:20px;
+}
+
+.feed-card{
+margin-bottom:25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏆 AthleteConnect</h1>
+<p>Helping Student Athletes Get Recruited</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Home</button>
+<button onclick="showPage('athleteSignup')">Athlete Signup</button>
+<button onclick="showPage('coachSignup')">Coach Signup</button>
+<button onclick="showPage('feed')">Feed</button>
+<button onclick="showPage('messages')">Messages</button>
+</nav>
+
+<div class="container">
+
+<div id="home" class="page active">
+<div class="hero">
+<h2>Connect. Showcase. Recruit.</h2>
+<p>
+A platform where athletes can upload their highlights and
+college coaches can discover new talent.
+</p>
+
+<button class="btn" onclick="showPage('athleteSignup')">
+Create Athlete Profile
+</button>
+
+<br><br>
+
+<button class="btn" onclick="showPage('coachSignup')">
+Create Coach Profile
+</button>
+
+</div>
+</div>
+
+<div id="athleteSignup" class="page">
+
+<div class="card">
+
+<h2>Athlete Registration</h2>
+
+<input placeholder="Full Name">
+<input placeholder="School">
+<input placeholder="Age">
+
+<select>
+<option>Select Sport</option>
+<option>Football</option>
+<option>Basketball</option>
+<option>Baseball</option>
+<option>Soccer</option>
+<option>Volleyball</option>
+<option>Track & Field</option>
+</select>
+
+<input placeholder="Position">
+
+<select>
+<option>Grade</option>
+<option>9th</option>
+<option>10th</option>
+<option>11th</option>
+<option>12th</option>
+</select>
+
+<textarea placeholder="Athlete Bio"></textarea>
+
+<button class="btn">
+Create Athlete Profile
+</button>
+
+</div>
+</div>
+
+<div id="coachSignup" class="page">
+
+<div class="card">
+
+<h2>Coach Registration</h2>
+
+<input placeholder="Coach Name">
+<input placeholder="College">
+
+<select>
+<option>Select Sport</option>
+<option>Football</option>
+<option>Basketball</option>
+<option>Baseball</option>
+<option>Soccer</option>
+</select>
+
+<input placeholder="Position">
+
+<button class="btn">
+Create Coach Profile
+</button>
+
+</div>
+
+</div>
+
+<div id="feed" class="page">
+
+<div class="card">
+<h2>Athlete Feed</h2>
+
+<select id="sportFilter" onchange="renderAthletes()">
+<option value="All">All Sports</option>
+<option value="Football">Football</option>
+<option value="Basketball">Basketball</option>
+<option value="Soccer">Soccer</option>
+<option value="Baseball">Baseball</option>
+</select>
+
+</div>
+
+<div id="athleteFeed"></div>
+
+</div>
+
+<div id="profile" class="page">
+<div id="profileContent"></div>
+</div>
+
+<div id="messages" class="page">
+
+<div class="card">
+
+<h2>Direct Messages</h2>
+
+<div class="chat" id="chatBox">
+
+<div class="message">
+Coach Davis: Loved your highlight reel.
+</div>
+
+<div class="message">
+Athlete: Thank you Coach!
+</div>
+
+</div>
+
+<input id="messageInput" placeholder="Type a message">
+
+<button class="btn" onclick="sendMessage()">
+Send Message
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const athletes = [
+
+{
+name:"John Smith",
+sport:"Football",
+position:"Quarterback",
+grade:"11",
+school:"Chandler High School",
+bio:"Starting varsity quarterback."
+},
+
+{
+name:"Marcus Lee",
+sport:"Basketball",
+position:"Point Guard",
+grade:"12",
+school:"Mesa High",
+bio:"Elite scorer and passer."
+},
+
+{
+name:"Carlos Ramirez",
+sport:"Soccer",
+position:"Forward",
+grade:"10",
+school:"Red Mountain High",
+bio:"Fast attacking forward."
+},
+
+{
+name:"Noah Johnson",
+sport:"Baseball",
+position:"Pitcher",
+grade:"11",
+school:"Hamilton High",
+bio:"Power pitcher with strong control."
+}
+
+];
+
+function showPage(id){
+
+document.querySelectorAll('.page').forEach(page=>{
+page.classList.remove('active');
+});
+
+document.getElementById(id).classList.add('active');
+
+}
+
+function renderAthletes(){
+
+const filter =
+document.getElementById("sportFilter").value;
+
+const feed =
+document.getElementById("athleteFeed");
+
+feed.innerHTML = "";
+
+const filtered =
+filter === "All"
+? athletes
+: athletes.filter(a => a.sport === filter);
+
+filtered.forEach(a=>{
+
+feed.innerHTML += `
+
+<div class="card feed-card">
+
+<div class="video">
+${a.sport} Highlights
+</div>
+
+<h3>${a.name}</h3>
+
+<p>${a.position}</p>
+
+<p>${a.school}</p>
+
+<button class="btn"
+onclick="viewProfile('${a.name}')">
+View Profile
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function viewProfile(name){
+
+const athlete =
+athletes.find(a=>a.name===name);
+
+document.getElementById("profileContent")
+.innerHTML=
+
+`
+<div class="card">
+
+<h2>${athlete.name}</h2>
+
+<div class="profile-badge">
+${athlete.sport}
+</div>
+
+<p><strong>Position:</strong> ${athlete.position}</p>
+
+<p><strong>Grade:</strong> ${athlete.grade}</p>
+
+<p><strong>School:</strong> ${athlete.school}</p>
+
+<br>
+
+<p>${athlete.bio}</p>
+
+<br>
+
+<div class="video">
+Highlight Film
+</div>
+
+<button class="btn"
+onclick="showPage('messages')">
+Message Athlete
+</button>
+
+</div>
+`;
+
+showPage("profile");
+
+}
+
+function sendMessage(){
+
+const input =
+document.getElementById("messageInput");
+
+if(input.value.trim()==="") return;
+
+const chat =
+document.getElementById("chatBox");
+
+chat.innerHTML +=
+`<div class="message">You: ${input.value}</div>`;
+
+input.value="";
+
+chat.scrollTop =
+chat.scrollHeight;
+
+}
+
+renderAthletes();
+
+</script>
+
+</body>
+</html>
